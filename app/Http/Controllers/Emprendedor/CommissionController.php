@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Emprendedor;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Emprendedor\FilterCommissionMonthRequest;
+use App\Http\Requests\Emprendedor\FilterSalesRequest;
 use App\Models\Comision;
 use App\Models\EstadoCuenta;
 use App\Services\Commissions\MonthlyAccountStatementService;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
@@ -47,17 +47,18 @@ class CommissionController extends Controller
         ]);
     }
 
-    public function sales(Request $request): View
+    public function sales(FilterSalesRequest $request): View
     {
+        $filters = $request->validated();
         $query = $request->user()->emprendimiento->pedidos()
             ->with('cliente')
             ->where('estado_actual', 'Entregado')
             ->when(
-                $request->desde,
+                $filters['desde'] ?? null,
                 fn ($query, $value) => $query->whereDate('created_at', '>=', $value),
             )
             ->when(
-                $request->hasta,
+                $filters['hasta'] ?? null,
                 fn ($query, $value) => $query->whereDate('created_at', '<=', $value),
             );
 

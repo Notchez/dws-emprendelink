@@ -1626,6 +1626,27 @@ class EntrepreneurReportTest extends TestCase
         }
     }
 
+    public function test_sales_screen_rejects_malformed_and_inverted_date_filters(): void
+    {
+        $owner = $this->user(UserRole::EMPRENDEDOR);
+        $this->business($owner);
+
+        $this->actingAs($owner)
+            ->from(route('entrepreneur.sales.index'))
+            ->get(route('entrepreneur.sales.index', ['desde' => 'no-es-fecha']))
+            ->assertRedirect(route('entrepreneur.sales.index'))
+            ->assertSessionHasErrors('desde');
+
+        $this->actingAs($owner)
+            ->from(route('entrepreneur.sales.index'))
+            ->get(route('entrepreneur.sales.index', [
+                'desde' => '2026-11-30',
+                'hasta' => '2026-11-01',
+            ]))
+            ->assertRedirect(route('entrepreneur.sales.index'))
+            ->assertSessionHasErrors('hasta');
+    }
+
     private function loadXlsxFromResponse(TestResponse $response): Spreadsheet
     {
         $tmpFile = tempnam(sys_get_temp_dir(), 'emprendelink_xlsx_');
