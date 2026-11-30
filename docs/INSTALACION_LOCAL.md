@@ -118,8 +118,9 @@ php artisan migrate
 php artisan db:seed
 ```
 
-`DatabaseSeeder` crea los planes, las tres cuentas base, Manos Creativas y un pedido
-mínimo. No ejecuta el showcase automáticamente.
+En `local` y `testing`, `DatabaseSeeder` crea los planes, las tres cuentas base, Manos
+Creativas y un pedido mínimo. En otros entornos solo sincroniza planes y nunca crea las
+cuentas con contraseña conocida. No ejecuta el showcase automáticamente.
 
 Para cargar el escenario completo de Fase 3:
 
@@ -214,6 +215,10 @@ php artisan migrate:refresh
 
 El showcase también está prohibido en producción y contiene credenciales públicas de
 demostración.
+
+Para aprovisionar cuentas de evaluación fuera de `local/testing`, use exclusivamente el
+procedimiento con secretos externos descrito en
+[SEGURIDAD_PRODUCCION.md](SEGURIDAD_PRODUCCION.md).
 
 ## 10. Errores comunes
 
