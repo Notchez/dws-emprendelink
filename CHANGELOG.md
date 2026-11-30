@@ -24,6 +24,10 @@ Los cambios relevantes del proyecto se registran en este archivo.
 - Se añadió un procedimiento reproducible de backup y restauración sintética.
 - GitHub Actions ahora comprueba plataforma y ejecuta `npm audit` explícitamente.
 - Se documentaron despliegue, seguridad, matriz, defectos y plan de Fase 4.
+- Se añadió una imagen de producción con PHP 8.5.13, Apache, Composer 2 y Vite
+  compilado con Node 24, junto con pruebas de contenedor y un plan IaC de Railway.
+- El proxy admite únicamente IP y CIDR explícitos para reconocer HTTPS. La suite
+  local de esta etapa suma 120 pruebas y 961 aserciones.
 
 ## [1.0.0-rc.1] — 2026-11-08
 

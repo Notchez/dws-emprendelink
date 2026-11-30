@@ -42,11 +42,14 @@ aplicación, ampliar su alcance ni publicar todavía un entorno final.
 - [x] Estrategia de despliegue documentada y neutral respecto del proveedor.
 - [ ] Revisión visual responsive en navegador disponible.
 - [ ] Validación manual del entorno HTTPS real, correo, permisos y almacenamiento persistente.
-- [ ] Selección y contratación de hosting.
+- [x] Railway definido como destino de staging.
+- [ ] Crear y configurar el proyecto Railway tras revisión del PR de infraestructura.
 - [x] Push y Pull Request autorizados para revisión.
 - [ ] Merge y release final, sujetos a autorización posterior.
 
 ## Límites de esta etapa
 
-El despliegue, el merge y la release final quedan para una etapa posterior. El navegador
-integrado no estaba disponible, por lo que la prueba E2E visual permanece pendiente.
+El PR #23 se integró con el commit `b57b4be` y conserva los cinco commits originales.
+La rama `feature/fase4-railway-deployment` implementa Docker, Apache, la configuración
+IaC de staging y un workflow de pruebas con MySQL 8.4. El nuevo PR queda para revisión.
+El despliegue y la validación visual en un navegador permanecen pendientes.

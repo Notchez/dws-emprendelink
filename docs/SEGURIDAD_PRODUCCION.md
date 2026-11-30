@@ -45,6 +45,17 @@ credenciales `*.test` a un entorno accesible públicamente.
 
 ## Controles del perímetro
 
+La imagen Apache sirve exclusivamente `public/` y permite solo archivos de
+imagen en `/storage`. El arranque exige entorno de producción, depuración
+desactivada, una `APP_KEY` válida, origen HTTPS y cookie segura. Conservar la
+misma clave por entorno entre despliegues y rollback.
+
+Laravel solo confía en `X-Forwarded-Proto` de los peers configurados en
+`TRUSTED_PROXY_CIDRS`. La lista empieza vacía y se rechazan los comodines y
+las redes /0. Confirmar con Railway qué peers son exclusivos del proxy antes
+de añadirlos. El origen HTTPS configurado en `APP_URL` se usa para los enlaces
+cuando el edge termina TLS. Verificar HSTS en `/login` desde el dominio real.
+
 Configure en el servidor web límites de carga, timeouts, redirección HTTP→HTTPS,
 cabeceras HSTS y protección de archivos ocultos. La Content Security Policy debe
 introducirse después de inventariar y eliminar scripts inline; no se añadió una política
