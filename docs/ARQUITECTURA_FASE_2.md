@@ -1,5 +1,8 @@
 # Arquitectura y contrato de clases — Fase 2
 
+> Documento histórico de Fase 2. Para la implementación vigente, consultar
+> [arquitectura](ARQUITECTURA.md), [modelo de negocio](MODELO_NEGOCIO.md) y [rutas](RUTAS.md).
+
 ## 1. Pila tecnológica
 
 - PHP 8.5.

@@ -1,5 +1,8 @@
 # EmprendeLink — Registro de observaciones y defectos
 
+> Registro histórico de Fase 3. Para defectos y validaciones actuales, consultar
+> [FASE_4_DEFECTOS.md](FASE_4_DEFECTOS.md).
+
 **Materia:** DWS901
 **Fase:** 3 — Sprint III
 **Proyecto:** EmprendeLink

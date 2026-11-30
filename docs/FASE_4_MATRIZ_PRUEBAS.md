@@ -1,6 +1,6 @@
 # Fase 4 — Matriz de pruebas y regresión
 
-## Ejecución automatizada final
+## Línea histórica del PR #23
 
 Entorno local del 30 de noviembre de 2026: PHP 8.5.12, Laravel 12.74.0, MySQL 8,
 Node.js 24.21.0 y npm 11.19.0.
@@ -54,17 +54,18 @@ Node.js 24.21.0 y npm 11.19.0.
 | PROD-05 | Dump sintético, restauración y referencias críticas | Automatizada por script | Aprobado |
 | PROD-06 | HTTPS, cookies seguras, permisos y almacenamiento del hosting real | Manual en producción | Pendiente |
 | PROD-07 | Smoke test de los tres roles en URL final | Manual en producción | Pendiente |
-| PROD-08 | CI audita Composer, plataforma, npm, build, migraciones y PHPUnit | Configuración | Preparado; pendiente de ejecución remota |
+| PROD-08 | CI audita Composer, plataforma y npm, compila Vite, ejecuta migraciones y PHPUnit, y prueba la imagen | Automatizada remota en `develop` | Aprobado en `acffcea`: [Laravel](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769324) y [Docker](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769412). |
 
 Las pruebas manuales y de producción pendientes no se consideran aprobadas por la suite
 local.
 
-## Infraestructura Railway
+## Infraestructura Railway y última ejecución local
 
 | Verificación | Evidencia y entorno |
 | --- | --- |
-| Regresión local | 120 pruebas, 961 aserciones, 11.27 s, PHP 8.5.12 y MySQL aislado. |
-| Composer y npm | Validación estricta y requisitos aprobados. Ambas auditorías sin avisos. Vite compiló 123 módulos. |
-| Docker | Docker no disponible localmente. El workflow **Imagen Docker** construye la imagen y ejecuta `scripts/test-docker.sh` con MySQL 8.4 aislado. |
-| Pruebas HTTP Docker | Registro, acceso por rol, CSRF, HSTS con proxy simulado, Vite, PDF/XLSX y persistencia de imagen y datos al recrear el contenedor. Consultar el resultado del workflow asociado al PR. |
+| Regresión local del PR #24 | 120 pruebas, 961 aserciones, 11.27 s, PHP 8.5.12 y MySQL aislado. |
+| Última regresión local, 30 de noviembre de 2026 | 120 pruebas, 961 aserciones, 11.24 s, sobre `acffcea` con cambios exclusivamente documentales, PHP 8.5.12 y `dws_emprendelink_test`. |
+| Composer y npm en el cierre documental | Validación estricta y requisitos aprobados. Ambas auditorías sin avisos. Vite compiló 123 módulos en 845 ms. |
+| Construcción de la imagen | Aprobada en [CI Docker sobre `acffcea`](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769412). Verificó extensiones, dependencias de producción, ausencia de `.env` y manifiesto Vite. Docker no estaba disponible localmente. |
+| Pruebas HTTP Docker | Aprobadas en CI con MySQL 8.4 aislado. Incluyeron migraciones, Apache, `/up`, registro, login por rol, CSRF, HSTS con proxy simulado, cookies, protección de rutas internas y PDF/XLSX. Cuenta, producto e imagen persistieron al recrear el contenedor web. |
 | Entorno Railway real | Pendientes el plan IaC con la cuenta de destino, el despliegue, la verificación de peer TLS, el dominio, los respaldos y la revisión visual. |

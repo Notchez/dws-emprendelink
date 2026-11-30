@@ -1,5 +1,8 @@
 ﻿# EmprendeLink — Fase 3: Integración Full Stack y Release Candidate
 
+> Plan histórico de Fase 3. El estado de las ramas, la evidencia vigente y los
+> pendientes de entrega se consolidan en la [transferencia de Fase 4](FASE_4_HANDOFF.md).
+
 **Materia:** DWS901
 **Proyecto:** EmprendeLink
 **Entrega objetivo:** 8 de noviembre de 2026

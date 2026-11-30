@@ -1,5 +1,9 @@
 # Datos de demostración de Fase 3
 
+El escenario de Fase 3 se conserva como conjunto sintético local. Para cuentas
+de evaluación en Railway, seguir el procedimiento de
+[despliegue](DEPLOYMENT.md#evaluación-respaldos-y-rollback).
+
 `DemoShowcaseSeeder` agrega un escenario reproducible para revisar catálogos, pedidos,
 reportes y comisiones sin borrar la información local existente. No está registrado en
 `DatabaseSeeder` y rechaza su ejecución fuera de los entornos `local` y `testing`.

@@ -10,7 +10,7 @@ El proyecto corresponde a DWS901 de la Universidad Don Bosco.
 
 ## Tecnologías
 
-- PHP 8.5.
+- PHP `^8.4.1`. La imagen de despliegue usa PHP 8.5.13.
 - Laravel 12.
 - MySQL 8.
 - Blade.
@@ -28,7 +28,7 @@ Antes de instalar, diagnosticar errores o programar, leer:
 1. `AGENTS.md`.
 2. `README.md`.
 3. `docs/INSTALACION_LOCAL.md`.
-4. `docs/FASE_3_PLAN.md`.
+4. [Transferencia vigente de Fase 4](FASE_4_HANDOFF.md).
 5. `docs/ARQUITECTURA.md`.
 6. `docs/DECISIONES_TECNICAS.md`.
 7. `docs/ROLES_PERMISOS.md`.

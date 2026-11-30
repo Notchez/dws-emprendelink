@@ -1,7 +1,8 @@
 # Instalación local de EmprendeLink
 
 Guía reproducible para Windows con PowerShell. Los ejemplos asumen una instalación
-local de MySQL y una rama que ya contiene la Fase 3.
+local de MySQL y la rama `develop` con Fase 4 integrada. Para desplegar, consultar
+[staging en Railway](DEPLOYMENT.md#staging-en-railway).
 
 ## 1. Requisitos
 
@@ -33,7 +34,6 @@ Con Laravel Herd, confirme que la terminal usa su PHP y que GD está disponible:
 
 ```powershell
 php -r "echo PHP_VERSION, PHP_EOL; var_export(extension_loaded('gd'));"
-composer check-platform-reqs
 ```
 
 ## 2. Obtener el proyecto e instalar dependencias
@@ -43,6 +43,7 @@ git clone https://github.com/Notchez/dws-emprendelink.git
 Set-Location dws-emprendelink
 git switch develop
 composer install
+composer check-platform-reqs
 npm ci
 ```
 
@@ -195,15 +196,17 @@ Todas usan la contraseña `password` y son únicamente para el entorno local.
 
 ## 9. Pruebas y protección de bases
 
-`phpunit.xml` configura `dws_emprendelink_test`. Además, `Tests\TestCase` rechaza
-cualquier nombre que no termine en `_test` o `_testing`.
+`phpunit.xml` fuerza `APP_ENV=testing`, MySQL y `dws_emprendelink_test`.
+`Tests\TestCase` verifica que la conexión efectiva use MySQL y un nombre con
+sufijo `_test` o `_testing` antes de `RefreshDatabase`.
 
 ```powershell
 php artisan test
 ```
 
-Antes de ejecutar pruebas, verifique que ninguna variable de entorno del sistema
-sobrescriba `DB_DATABASE`. Nunca use la base de desarrollo o producción para PHPUnit.
+Antes de ejecutar pruebas, confirme que `DB_HOST`, `DB_PORT` y `DB_URL`, si está
+definida, no apuntan a otro servidor o a una base activa. Si hay configuración
+cacheada de otro entorno, elimínela con `php artisan config:clear` en su copia local.
 
 No ejecute estos comandos sobre bases con información que deba conservarse:
 
@@ -234,6 +237,9 @@ Confirme que el servicio está iniciado, que `DB_HOST=127.0.0.1`, que la base ex
 que el usuario tiene permisos. Después ejecute `php artisan config:clear`.
 
 ### `No application encryption key has been specified`
+
+Si `APP_KEY` está vacía en una instalación local nueva, use estos comandos. Si
+la instalación ya tenía clave y datos, recupere primero la clave original.
 
 ```powershell
 php artisan key:generate

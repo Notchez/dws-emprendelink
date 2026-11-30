@@ -1,6 +1,10 @@
-# Decisiones técnicas — Fase 2
+# Decisiones técnicas · Fases 2 a 4
 
 Este documento registra acuerdos y asuntos pendientes que afectan contratos compartidos.
+
+Las decisiones históricas conservan su numeración. Consulte el
+[modelo vigente](MODELO_NEGOCIO.md) y la [guía de transferencia](FASE_4_HANDOFF.md)
+para el estado operativo y la asignación actual.
 
 Una propuesta no debe implementarse como si ya estuviera aprobada.
 
@@ -162,7 +166,9 @@ Responsables: integrantes 1 y 2, con el dueño de cada módulo.
 
 ## DT-09 — Script SQL y recuperación
 
-Estado: acordado como entregable.
+Estado histórico: acordado como entregable de Fase 2. Para la Fase 4 rigen DT-14,
+el [procedimiento de respaldo](RESTAURACION_BD.md) y la asignación de la
+[transferencia final](FASE_4_HANDOFF.md).
 
 El Integrante 2 entregará:
 
@@ -200,7 +206,7 @@ Mantener trazabilidad cuando una decisión cambie.
 
 ## DT-12 — Contratos funcionales de la reconstrucción
 
-Estado: aprobado para la implementación de la rama `feature/reconstruccion-funcional`.
+Estado: contrato vigente. Se aprobó durante la reconstrucción funcional.
 
 Decisión confirmada el 16 de octubre de 2026:
 
@@ -222,7 +228,7 @@ Módulos afectados: usuarios, autenticación, emprendimientos, carrito, pedidos,
 
 ## DT-13 — Exportaciones de reportes en PDF y Excel
 
-Estado: acordado para Fase 3 (`feature/fase3-reportes`).
+Estado: vigente desde Fase 3.
 
 Decisión confirmada el 29 de octubre de 2026:
 
