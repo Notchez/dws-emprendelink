@@ -7,11 +7,11 @@ carrito, checkout y seguimiento de pedidos requieren una cuenta activa con rol c
 ## Estado del proyecto
 
 La Release Candidate de referencia es `v1.0.0-rc.1`, publicada desde el commit
-`3ed062322a023e246546ed9a5b6e733fd3954042`. La preparación de Fase 4 se realiza en
-`feature/fase4-cierre-produccion`; todavía no constituye una release final ni un
-despliegue.
+`3ed062322a023e246546ed9a5b6e733fd3954042`. El PR #23 integró la Fase 4 en
+`develop`. La infraestructura de staging se prepara en
+`feature/fase4-railway-deployment`.
 
-La verificación local del 30 de noviembre de 2026 ejecutó 118 pruebas y 951 aserciones
+La verificación local del 30 de noviembre de 2026 ejecutó 120 pruebas y 961 aserciones
 satisfactorias sobre MySQL aislado. Composer y npm no reportaron avisos de seguridad y
 Vite compiló 123 módulos.
 
@@ -126,6 +126,19 @@ El dump resultante queda en `storage/app/backups` y no se versiona. Consulte
 - [Datos showcase](docs/DEMO_SHOWCASE.md)
 - [Rutas](docs/RUTAS.md)
 - [Histórico de Fase 3](docs/FASE_3_PLAN.md)
+
+## Docker y Railway
+
+GitHub Actions construye la imagen de producción y prueba Apache y Laravel sobre
+MySQL 8.4. Para repetir ese flujo en Linux con Docker, OpenSSL, curl y Python 3:
+
+```bash
+docker build -t emprendelink:ci .
+bash scripts/test-docker.sh emprendelink:ci
+```
+
+La configuración de staging y el inventario de variables están en la
+[guía de despliegue](docs/DEPLOYMENT.md#staging-en-railway).
 
 ## Exclusiones
 

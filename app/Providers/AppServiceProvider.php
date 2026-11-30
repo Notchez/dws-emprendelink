@@ -18,6 +18,7 @@ use App\Policies\PlanPolicy;
 use App\Policies\ProductoPolicy;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,6 +27,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $origin = config('app.url');
+        if ($this->app->environment('production') && is_string($origin) && str_starts_with($origin, 'https://')) {
+            URL::useOrigin($origin);
+            URL::forceHttps();
+        }
+
         Gate::policy(Categoria::class, CategoriaPolicy::class);
         Gate::policy(Comision::class, ComisionPolicy::class);
         Gate::policy(Emprendimiento::class, EmprendimientoPolicy::class);

@@ -1,0 +1,25 @@
+name: Imagen Docker
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    name: Docker y MySQL 8.4
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verificar dependencias de producción
+        run: docker build --target dependencies --tag emprendelink-deps:ci .
+      - name: Construir imagen final
+        run: docker build --tag emprendelink:ci .
+      - name: Probar Apache, Laravel, MySQL y persistencia
+        run: bash scripts/test-docker.sh emprendelink:ci

@@ -58,3 +58,13 @@ Node.js 24.21.0 y npm 11.19.0.
 
 Las pruebas manuales y de producción pendientes no se consideran aprobadas por la suite
 local.
+
+## Infraestructura Railway
+
+| Verificación | Evidencia y entorno |
+| --- | --- |
+| Regresión local | 120 pruebas, 961 aserciones, 11.27 s, PHP 8.5.12 y MySQL aislado. |
+| Composer y npm | Validación estricta y requisitos aprobados. Ambas auditorías sin avisos. Vite compiló 123 módulos. |
+| Docker | Docker no disponible localmente. El workflow **Imagen Docker** construye la imagen y ejecuta `scripts/test-docker.sh` con MySQL 8.4 aislado. |
+| Pruebas HTTP Docker | Registro, acceso por rol, CSRF, HSTS con proxy simulado, Vite, PDF/XLSX y persistencia de imagen y datos al recrear el contenedor. Consultar el resultado del workflow asociado al PR. |
+| Entorno Railway real | Pendientes el plan IaC con la cuenta de destino, el despliegue, la verificación de peer TLS, el dominio, los respaldos y la revisión visual. |
