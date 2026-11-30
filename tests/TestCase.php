@@ -2,19 +2,27 @@
 
 namespace Tests;
 
+use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use RuntimeException;
 
 abstract class TestCase extends BaseTestCase
 {
-    protected function setUp(): void
+    public function createApplication(): Application
     {
-        parent::setUp();
+        $app = parent::createApplication();
+        $connection = $app->make('db')->connection();
+        $database = $connection->getDatabaseName();
 
-        $database = (string) config('database.connections.mysql.database');
-
-        if (! str_ends_with($database, '_test') && ! str_ends_with($database, '_testing')) {
-            throw new RuntimeException("La suite requiere una base MySQL aislada; se recibió [{$database}].");
+        // Laravel configura la conexión antes de ejecutar RefreshDatabase.
+        if (! $app->environment('testing')
+            || $connection->getDriverName() !== 'mysql'
+            || ! (str_ends_with($database, '_test') || str_ends_with($database, '_testing'))) {
+            throw new RuntimeException(
+                'La suite requiere APP_ENV=testing y una conexión MySQL a una base con sufijo _test o _testing.',
+            );
         }
+
+        return $app;
     }
 }

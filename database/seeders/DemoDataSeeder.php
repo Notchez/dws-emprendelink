@@ -10,11 +10,18 @@ use App\Models\User;
 use App\Services\Commissions\CommissionLedgerService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            throw new RuntimeException(
+                'DemoDataSeeder solo puede ejecutarse en los entornos local o testing.',
+            );
+        }
+
         DB::transaction(function (): void {
             $owner = User::query()->where('rol', UserRole::EMPRENDEDOR->value)->firstOrFail();
             $customer = User::query()->where('rol', UserRole::CLIENTE->value)->firstOrFail();

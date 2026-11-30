@@ -2,19 +2,18 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-use App\Models\User;
-use App\Models\Emprendimiento;
-use App\Models\Plan;
-use App\Models\Suscripcion;
 use App\Models\Categoria;
-use App\Models\Producto;
-use App\Models\Pedido;
-use App\Models\DetallePedido;
 use App\Models\Comision;
+use App\Models\Emprendimiento;
+use App\Models\Pedido;
+use App\Models\Plan;
+use App\Models\Producto;
+use App\Models\User;
 use Illuminate\Database\QueryException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Tests\TestCase;
 
 class DatabaseIntegrityTest extends TestCase
 {
@@ -36,7 +35,7 @@ class DatabaseIntegrityTest extends TestCase
 
         $this->expectException(QueryException::class);
         $this->expectExceptionMessageMatches('/Duplicate entry/');
-        
+
         Emprendimiento::factory()->create(['usuario_id' => $user->id]);
     }
 
@@ -45,7 +44,7 @@ class DatabaseIntegrityTest extends TestCase
         $plan = Plan::factory()->create();
         $user = User::factory()->create();
         $emprendimiento = Emprendimiento::factory()->create(['usuario_id' => $user->id]);
-        
+
         $pedido = Pedido::create([
             'emprendimiento_id' => $emprendimiento->id,
             'codigo_publico' => (string) Str::uuid(),
@@ -85,7 +84,7 @@ class DatabaseIntegrityTest extends TestCase
         $user = User::factory()->create();
         $emprendimiento = Emprendimiento::factory()->create(['usuario_id' => $user->id]);
         $categoria = Categoria::factory()->create(['emprendimiento_id' => $emprendimiento->id]);
-        
+
         $producto = Producto::factory()->create([
             'emprendimiento_id' => $emprendimiento->id,
             'categoria_id' => $categoria->id,
@@ -95,5 +94,19 @@ class DatabaseIntegrityTest extends TestCase
 
         $producto->refresh();
         $this->assertNull($producto->categoria_id);
+    }
+
+    public function test_reporting_indexes_exist_for_orders_and_commissions(): void
+    {
+        $orderIndexes = collect(DB::select('SHOW INDEX FROM pedidos'))
+            ->pluck('Key_name')
+            ->unique();
+        $commissionIndexes = collect(DB::select('SHOW INDEX FROM comisiones'))
+            ->pluck('Key_name')
+            ->unique();
+
+        $this->assertTrue($orderIndexes->contains('pedidos_negocio_fecha_idx'));
+        $this->assertTrue($orderIndexes->contains('pedidos_estado_fecha_idx'));
+        $this->assertTrue($commissionIndexes->contains('comisiones_negocio_fecha_idx'));
     }
 }

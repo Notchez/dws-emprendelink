@@ -237,3 +237,19 @@ Motivo: cubrir las exportaciones PDF y Excel requeridas en Fase 3 (DWS-F3-06, IN
 Responsables: responsable de Base de Datos y Reportes del Emprendedor, en coordinación con mantenimiento de dependencias compartidas.
 
 Archivos o módulos afectados: `composer.json`, `composer.lock`, `.github/workflows/pruebas-laravel.yml`, `docs/INSTALACION_LOCAL.md`, `docs/RUTAS.md`, `app/Services/Reports/`, `app/Http/Controllers/Emprendedor/ReportController.php`, `routes/entrepreneur.php` y `resources/views/entrepreneur/reports/`.
+
+## DT-14 — Seeders y datos de evaluación para producción
+
+Estado: acordado para Fase 4.
+
+Decisión confirmada el 30 de noviembre de 2026:
+
+- `DatabaseSeeder` solo crea cuentas y datos demo en `local/testing`.
+- Los seeders con contraseña conocida rechazan ejecución directa fuera de esos entornos.
+- `EvaluationSeeder` exige habilitación explícita y contraseñas externas diferentes de
+  al menos 12 caracteres; su conjunto sintético es idempotente.
+- No se cambia `APP_ENV` a `local` para desplegar datos.
+- El respaldo sintético se genera y restaura en bases desechables y no se versiona.
+
+Motivo: impedir credenciales conocidas en producción y ofrecer un procedimiento de
+evaluación y recuperación reproducible sin secretos en el repositorio.
