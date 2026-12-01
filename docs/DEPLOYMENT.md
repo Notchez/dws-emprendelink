@@ -1,120 +1,15 @@
 # Despliegue de EmprendeLink
 
-Esta guía es neutral respecto del proveedor. No se ha contratado ni publicado hosting.
+Railway es el destino acordado para staging. La imagen y los flujos HTTP se
+validaron en [CI Docker sobre `acffcea`](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769412).
+La configuración del proyecto, el dominio, los respaldos y las pruebas del
+entorno real quedan a cargo del equipo. Consulte el
+[orden de trabajo y responsables](FASE_4_HANDOFF.md#orden-de-despliegue).
 
-## Requisitos del entorno
-
-- PHP compatible con `^8.4.1`, usando el parche de seguridad vigente. Al 30 de
-  noviembre de 2026 se recomienda 8.4.28 o 8.5.13, no una revisión anterior, con
-  `pdo_mysql`, `mbstring`, `openssl`, `ctype`, `fileinfo`, `dom`, `xml`, `gd`, `zip`,
-  `iconv`, `libxml`, `SimpleXML`, `XMLReader`, `XMLWriter` y `zlib`.
-- MySQL 8 con `utf8mb4`.
-- Composer 2.
-- Node.js/npm solo en CI o en la fase de build; no son necesarios en runtime si
-  `public/build` forma parte del artefacto.
-- HTTPS, posibilidad de apuntar el document root a `public/` y almacenamiento
-  persistente para `storage/app/public`.
-
-## Variables obligatorias
-
-Configure secretos únicamente en el panel del proveedor o archivo de entorno no
-versionado:
-
-```dotenv
-APP_ENV=production
-APP_DEBUG=false
-APP_KEY=base64:VALOR_GENERADO
-APP_URL=https://dominio.example
-
-DB_CONNECTION=mysql
-DB_HOST=HOST_PRIVADO
-DB_PORT=3306
-DB_DATABASE=NOMBRE_REAL
-DB_USERNAME=USUARIO_LIMITADO
-DB_PASSWORD=SECRETO
-
-SESSION_DRIVER=database
-SESSION_ENCRYPT=true
-SESSION_SECURE_COOKIE=true
-SESSION_HTTP_ONLY=true
-SESSION_SAME_SITE=lax
-SECURITY_HSTS_INCLUDE_SUBDOMAINS=false
-FILESYSTEM_DISK=local
-FILESYSTEM_LOCAL_SERVE=false
-LOG_LEVEL=warning
-```
-
-No reutilice `APP_KEY`, contraseñas demo ni credenciales de desarrollo. Si el proveedor
-termina TLS en un proxy, configure proxies confiables de forma específica; no confíe en
-todos los proxies sin conocer la red. Active HSTS para subdominios solo cuando todos
-ellos funcionen permanentemente mediante HTTPS.
-
-## Construcción del artefacto
-
-```bash
-composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
-npm ci
-npm run build
-```
-
-El artefacto debe incluir código, `vendor` y `public/build`, pero nunca `.env`,
-`node_modules`, dumps de producción ni logs.
-
-## Activación de una versión
-
-1. Ponga la aplicación en mantenimiento si el cambio no es retrocompatible.
-2. Cree y verifique un respaldo recuperable de la base real.
-3. Publique el artefacto con document root en `public/`.
-4. Conecte `storage/app/public` a volumen persistente y ejecute `php artisan storage:link`.
-5. Conceda escritura al usuario PHP solo en `storage/` y `bootstrap/cache/`.
-6. Ejecute:
-
-```bash
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-php artisan migrate --force
-```
-
-7. Quite mantenimiento y compruebe `/up`, `/catalogo`, login y un flujo por cada rol.
-
-Las migraciones son la fuente de esquema. No ejecute `migrate:fresh`, `db:wipe` ni una
-restauración sobre la base activa.
-
-## Datos iniciales y evaluación
-
-`php artisan db:seed --force` en producción solo sincroniza planes. No crea las cuentas
-locales conocidas.
-
-Si la evaluación requiere cuentas sintéticas, defina temporalmente
-`EVALUATION_DATA_ENABLED=true`, correos controlados y tres contraseñas diferentes de al
-menos 12 caracteres; luego ejecute:
-
-```bash
-php artisan db:seed --class="Database\Seeders\EvaluationSeeder" --force
-```
-
-Quite del entorno la habilitación y las contraseñas después de aprovisionar y regenere
-la caché de configuración para retirarlas de `bootstrap/cache`. El comando es
-idempotente, pero vuelve a sincronizar las contraseñas configuradas.
-
-## Operación y rollback
-
-- Envíe logs a un destino persistente con acceso restringido y rotación.
-- Supervise `/up`, errores 5xx, espacio del volumen y conexiones MySQL.
-- Pruebe periódicamente restauraciones en una base aislada.
-- Para rollback de código, reactive el artefacto anterior. No revierta migraciones en
-  producción sin analizar pérdida de datos; prefiera una migración correctiva hacia
-  adelante.
-
-## Criterios para elegir hosting
-
-El proveedor debe ofrecer PHP 8.4 o superior, MySQL 8, HTTPS administrado, variables de
-entorno, despliegue por artefacto o Git, acceso a comandos Artisan, document root
-configurable y almacenamiento persistente. Un VPS administrado o PaaS compatible con
-estas capacidades es preferible. Un hosting compartido solo es viable si garantiza
-esas versiones, permite apuntar a `public/`, ejecutar Composer/Artisan y conservar
-`storage/app/public` entre despliegues.
+La instalación de desarrollo se documenta en [Instalación local](INSTALACION_LOCAL.md).
+Para Railway siga la secuencia de esta guía. Prepare un respaldo comprobado antes
+de migrar datos existentes y mantenga cada restauración en un destino aislado.
+Los seeders de demostración están restringidos a local y testing.
 
 ## Staging en Railway
 

@@ -9,7 +9,8 @@ Las comprobaciones se realizan en servidor mediante middleware, Form Requests, P
 | Usar carrito y checkout | No | Sí | No | No |
 | Editar perfil de cliente | No | Propio | No | No |
 | Consultar pedidos de cliente | No | Propios | No | Todos |
-| Administrar negocio, categorías y productos | No | No | Propios | Negocios según rutas admin |
+| Editar datos del negocio | No | No | Perfil de su negocio | Datos administrativos y plan |
+| Administrar categorías y productos | No | No | De su negocio | No hay rutas admin para esta operación |
 | Cambiar estado de pedido | No | No | De su negocio | Consulta global |
 | Consultar ventas y comisiones | No | No | Propias | Todas |
 | Consultar y exportar reportes | No | No | Solo su negocio | Globales y filtrados |

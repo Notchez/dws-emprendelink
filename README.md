@@ -6,14 +6,23 @@ carrito, checkout y seguimiento de pedidos requieren una cuenta activa con rol c
 
 ## Estado del proyecto
 
-La Release Candidate de referencia es `v1.0.0-rc.1`, publicada desde el commit
-`3ed062322a023e246546ed9a5b6e733fd3954042`. El PR #23 integró la Fase 4 en
-`develop`. La infraestructura de staging se prepara en
-`feature/fase4-railway-deployment`.
+**La preparación técnica de Fase 4 está completa.** El cierre de producción y la
+infraestructura de Railway quedaron integrados en [develop](https://github.com/Notchez/dws-emprendelink/tree/develop)
+mediante los [PR #23](https://github.com/Notchez/dws-emprendelink/pull/23) y
+[#24](https://github.com/Notchez/dws-emprendelink/pull/24). Esa es la rama preparada
+para desplegar. Railway, las pruebas sobre el dominio real y la entrega académica
+siguen pendientes. `main` conserva la [Release Candidate histórica v1.0.0-rc.1](https://github.com/Notchez/dws-emprendelink/releases/tag/v1.0.0-rc.1).
 
 La verificación local del 30 de noviembre de 2026 ejecutó 120 pruebas y 961 aserciones
 satisfactorias sobre MySQL aislado. Composer y npm no reportaron avisos de seguridad y
 Vite compiló 123 módulos.
+
+En el commit de integración [`acffcea`](https://github.com/Notchez/dws-emprendelink/commit/acffcea2f86f6f4518ae3d0f735f1cba6390ed5f)
+pasaron [CI Laravel](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769324)
+y [CI Docker](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769412).
+
+**Entrega al equipo.** Consulta la [guía de transferencia de Fase 4](docs/FASE_4_HANDOFF.md)
+para continuar el despliegue, las validaciones y la entrega.
 
 ## Funcionalidad
 
@@ -37,8 +46,10 @@ Vite compiló 123 módulos.
 ```powershell
 composer install
 npm ci
-Copy-Item .env.example .env
-php artisan key:generate
+if (-not (Test-Path -LiteralPath '.env')) {
+    Copy-Item -LiteralPath '.env.example' -Destination '.env'
+    php artisan key:generate
+}
 ```
 
 Cree una base MySQL 8, configure sus variables `DB_*` en `.env` y ejecute:
@@ -125,7 +136,9 @@ El dump resultante queda en `storage/app/backups` y no se versiona. Consulte
 - [Decisiones técnicas](docs/DECISIONES_TECNICAS.md)
 - [Datos showcase](docs/DEMO_SHOWCASE.md)
 - [Rutas](docs/RUTAS.md)
-- [Histórico de Fase 3](docs/FASE_3_PLAN.md)
+- [Plan histórico de Fase 3](docs/FASE_3_PLAN.md)
+- [Matriz histórica de Fase 3](docs/FASE_3_MATRIZ_PRUEBAS.md)
+- [Defectos históricos de Fase 3](docs/FASE_3_DEFECTOS.md)
 
 ## Docker y Railway
 

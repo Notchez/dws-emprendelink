@@ -1,5 +1,8 @@
 # Responsabilidades completas — EmprendeLink, Fase 2
 
+> Documento histórico de Fase 2. Las responsabilidades de despliegue y entrega
+> vigentes están en la [transferencia de Fase 4](FASE_4_HANDOFF.md).
+
 ## Objetivo
 
 Apuntar al nivel Estratégico de la rúbrica, correspondiente a 9.00–10.00.

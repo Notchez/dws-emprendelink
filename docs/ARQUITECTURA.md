@@ -38,3 +38,9 @@ Request
 ## Interfaz
 
 Hay un layout público y un layout administrativo basado en AdminLTE. Ambos reutilizan componentes Blade, Bootstrap e identidad visual azul/blanco con foco visible, contraste y adaptación responsive.
+
+## Despliegue
+
+Apache sirve `public/` y enlaza el volumen de imágenes a `storage/app/public`.
+En Railway, Laravel consultará MySQL por red privada y se aplicarán migraciones
+en pre-deploy. Los detalles están en [staging en Railway](DEPLOYMENT.md#staging-en-railway).

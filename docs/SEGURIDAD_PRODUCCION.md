@@ -1,5 +1,10 @@
 # Seguridad para producción
 
+Los controles de aplicación y del contenedor fueron verificados en
+[CI Laravel](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769324)
+y [CI Docker](https://github.com/Notchez/dws-emprendelink/actions/runs/46533769412).
+El checklist siguiente corresponde al entorno real de Railway y se completa al desplegar.
+
 ## Controles implementados
 
 - Middleware `auth`, `active` y `role:*` en áreas privadas.

@@ -1,5 +1,8 @@
 # EmprendeLink — Matriz de pruebas de integración
 
+> Matriz histórica de Fase 3. Las ejecuciones registradas corresponden a esa etapa.
+> Consultar la [matriz de Fase 4](FASE_4_MATRIZ_PRUEBAS.md) para el estado actual.
+
 **Materia:** DWS901
 **Fase:** 3 — Sprint III
 **Proyecto:** EmprendeLink

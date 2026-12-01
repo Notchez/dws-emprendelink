@@ -2,9 +2,10 @@
 
 ## Contexto vigente
 
-EmprendeLink es una aplicación Laravel 12 integrada como Release Candidate
-`v1.0.0-rc.1`. Usa PHP `^8.4.1`, MySQL 8, Blade, AdminLTE 4, Bootstrap, Chart.js y
-Vite. La RC corresponde al commit `3ed062322a023e246546ed9a5b6e733fd3954042`.
+EmprendeLink usa Laravel 12, PHP `^8.4.1`, MySQL 8, Blade, AdminLTE 4, Bootstrap,
+Chart.js y Vite. La Fase 4 está integrada en `develop` y el despliegue está pendiente.
+`main` conserva la RC histórica `v1.0.0-rc.1` en `3ed0623`. Para la continuidad
+operativa, consultar la [guía de transferencia](docs/FASE_4_HANDOFF.md).
 
 El catálogo es público. El carrito, checkout y seguimiento de pedidos requieren una
 cuenta activa con rol CLIENTE.

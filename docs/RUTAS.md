@@ -6,8 +6,10 @@ Las rutas se cargan desde `routes/web.php` y se separan por módulo.
 
 | Método | URI | Nombre | Uso |
 | --- | --- | --- | --- |
+| GET | `/` | `home` | Redirección al catálogo |
+| GET | `/up` | — | Health check de Laravel configurado en `bootstrap/app.php` |
 | GET | `/catalogo` | `catalog.index` | Catálogo general y filtros |
-| GET | `/catalogo/negocio/{slug}` | `catalog.business` | Catálogo de un negocio |
+| GET | `/catalogo/negocio/{emprendimiento:slug}` | `catalog.business` | Catálogo de un negocio por slug |
 | GET | `/catalogo/productos/{producto}` | `catalog.show` | Detalle público |
 | GET/POST | `/login` | `login`, `login.store` | Inicio de sesión |
 | GET/POST | `/registro` | `register`, `register.store` | Registro de cliente |
